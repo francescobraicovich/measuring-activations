@@ -230,7 +230,7 @@ def main():
                                   + main_plot + '</section>')
     article = typeset_math(render_sidenotes(substitute((HERE / 'article.html').read_text(), values)))
     source = before + article + '<details class="explorer additional-results"><summary>Additional Results</summary>' + remaining
-    source = source.replace('</main><script>', '</details></main><script>', 1)
+    source = source.replace('</main><script>', '</details><nav class="post-nav post-nav-bottom" aria-label="Return home"><a href="https://francescobraicovich.github.io/"><span aria-hidden="true">←</span> home</a></nav></main><script>', 1)
     source = source.replace('<title>Activation ablation study</title>', '<title>What is a weak activation? Four definitions compared</title>', 1)
     source = source.replace('</style></head>', math_styles() + values['report_styles'] + '</style></head>', 1)
     source = source.replace('</head>', '<script>' + (MATH_ASSETS / 'katex.min.js').read_text() + '</script></head>', 1)
